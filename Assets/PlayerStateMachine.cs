@@ -43,8 +43,6 @@ public class PlayerStateMachine : MonoBehaviour
     {
         myAnim = GetComponent<Animator>();
         myRB = GetComponent<Rigidbody>();
-        myMesh = GetComponent<MeshRenderer>();
-        myMat = myMesh.material;
         TryGetComponent<AudioSource>(out myAudio);
         myRB.maxLinearVelocity = absoluteMaxSpeed;
         canJump = true;
@@ -74,20 +72,14 @@ public class PlayerStateMachine : MonoBehaviour
         switch(myState)
         {
             case playerState.BLUE:
-                //Debug.Log("blue");
-                myMat.color = Color.blue;
                 blueCam.Prioritize();
                 return;
 
             case playerState.RED:
-                //Debug.Log("red");
-                myMat.color = Color.red;
                 redCam.Prioritize();
                 return;
 
             case playerState.GREEN:
-                //Debug.Log("green");
-                myMat.color = Color.green;
                 greenCam.Prioritize();
                 return;
 
