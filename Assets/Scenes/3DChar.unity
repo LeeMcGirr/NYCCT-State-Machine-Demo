@@ -1575,6 +1575,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1015285656 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1339101018200438765, guid: 7b6382cefd3accb4c97cf4f29f4ed05e, type: 3}
+  m_PrefabInstance: {fileID: 1518709627275385833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1102956112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1912,6 +1917,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1392412607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5561550452697079657, guid: 7b6382cefd3accb4c97cf4f29f4ed05e, type: 3}
+  m_PrefabInstance: {fileID: 1518709627275385833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1521138345
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,9 +3636,18 @@ MonoBehaviour:
   mouseSpeed: 2
   sprint: 0
   footStepParticles: {fileID: 2400721494685980486, guid: 051338e1fc87a5343aeafca444153ab3, type: 3}
-  leftFoot: {fileID: 0}
-  rightFoot: {fileID: 0}
+  leftFoot: {fileID: 1015285656}
+  rightFoot: {fileID: 1392412607}
   animSpeedCoeff: 3
+  footsteps:
+  - {fileID: 8300000, guid: d541c5fdc7d23ac4db3464c21cce75d7, type: 3}
+  - {fileID: 8300000, guid: b7b874079e6977541a49d7d5acae33ab, type: 3}
+  - {fileID: 8300000, guid: 2f130786afa0c0b4f9cdf4e0172fd6de, type: 3}
+  - {fileID: 8300000, guid: 0a7ff30d557f2c24581732f452978902, type: 3}
+  - {fileID: 8300000, guid: 4cfa5a9837743a243995a834fd86f531, type: 3}
+  - {fileID: 8300000, guid: ca6e060eab5f8de47aaa11cc292f0236, type: 3}
+  - {fileID: 8300000, guid: 98df9eabc3f22f74485e852f6d4d9576, type: 3}
+  - {fileID: 8300000, guid: ceef3465cef949748996713e60a1c30a, type: 3}
   myState: 0
   jump: 0
   canJump: 0
