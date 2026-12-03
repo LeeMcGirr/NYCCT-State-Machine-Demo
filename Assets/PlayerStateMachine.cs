@@ -8,7 +8,7 @@ public class PlayerStateMachine : MonoBehaviour
 {
 
     public CinemachineCamera redCam, greenCam, blueCam;
-    public float speed = 5f;
+    public float accel = 5f;
     public float jumpForce = 20f;
     public float absoluteMaxSpeed = 6f;
     public float mouseSpeed = 2f;
@@ -16,6 +16,9 @@ public class PlayerStateMachine : MonoBehaviour
     public GameObject footStepParticles;
     GameObject leftFootPart, rightFootPart;
     public GameObject leftFoot, rightFoot;
+
+    public float animSpeedCoeff = 5f;
+    public AudioClip[] footsteps;
 
     //our data-validated enum
     public enum playerState
@@ -29,8 +32,6 @@ public class PlayerStateMachine : MonoBehaviour
     public playerState myState;
 
     Animator myAnim;
-    MeshRenderer myMesh;
-    Material myMat;
     Rigidbody myRB;
     AudioSource myAudio;
 
@@ -110,12 +111,12 @@ public class PlayerStateMachine : MonoBehaviour
         {
             dir += Vector3.back;
         }
-        dir = dir.normalized * speed * Time.fixedDeltaTime;
+        dir = dir.normalized * accel * Time.fixedDeltaTime;
         if(sprint) { dir *= 2f; }
         dir = transform.TransformDirection(dir);
 
         Debug.DrawRay(transform.position, dir, Color.magenta);
-        myRB.linearVelocity = dir;
+        myRB.AddForce(dir);
 
         if(jump) 
         {
@@ -132,14 +133,19 @@ public class PlayerStateMachine : MonoBehaviour
         else { moving = false; }
 
         myAnim.SetBool("moving", moving);
-        myAnim.SetFloat("speed", myRB.linearVelocity.magnitude);
+
+        float animDirection = transform.InverseTransformDirection(myRB.linearVelocity).z;
+        float velTime = RemapFloat(myRB.linearVelocity.magnitude, 0f, 20f, 0f, 1f);
+        if(animDirection < 0f) { velTime *= -1; }
+        myAnim.SetFloat("speed", velTime*animSpeedCoeff);
 
 
     }
 
-    public void LeftFootStep(AudioClip c)
+    public void LeftFootStep()
     {
         Debug.Log("left foot stepped");
+        AudioClip c = footsteps[Random.Range(0, footsteps.Length - 1)];
         if (myAudio != null)
         {
             myAudio.PlayOneShot(c);
@@ -147,18 +153,21 @@ public class PlayerStateMachine : MonoBehaviour
         leftFootPart.SetActive(false);
         leftFootPart.transform.position = leftFoot.transform.position;
         leftFootPart.SetActive(true);
+        leftFootPart.GetComponent<ParticleSystem>().Play();
     }
 
-    public void RightFootStep(AudioClip c)
+    public void RightFootStep()
     {
         Debug.Log("right foot stepped");
-        if(myAudio != null)
+        AudioClip c = footsteps[Random.Range(0, footsteps.Length - 1)];
+        if (myAudio != null)
         {
             myAudio.PlayOneShot(c);
         }
         rightFootPart.SetActive(false);
         rightFootPart.transform.position = rightFoot.transform.position;
         rightFootPart.SetActive(true);
+        rightFootPart.GetComponent<ParticleSystem>().Play();
     }
 
 
@@ -200,5 +209,17 @@ public class PlayerStateMachine : MonoBehaviour
             yield return new WaitForFixedUpdate();
             //and then wait for the next one
         }
+    }
+
+
+    //simple remapFloat operation
+    public static float RemapFloat(float value, float from1, float to1, float from2, float to2)
+    {
+        return (value - from1) / (to1 - from1) * (to2 - from2) + from2;
+    }
+
+    public static float RemapFloat(float value, float from1, float to1)
+    {
+        return (value - from1) / (to1 - from1) * (1 - 0) + 0;
     }
 }
